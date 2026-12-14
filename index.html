@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koinos Lab</title>
+<meta name="description" content="Inteligencia electoral y geografía política. Sabemos dónde se gana tu elección, puesto por puesto: estrategia para campañas, Día E y comunicación de gobierno.">
+<meta name="theme-color" content="#2a3050">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- vista previa al compartir: si cambia el dominio, actualizar og:url y og:image -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koinos Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Koinos Lab · Inteligencia electoral y geografía política">
+<meta property="og:description" content="Sabemos dónde se gana tu elección, puesto por puesto. Campañas, Día E y comunicación de gobierno.">
+<meta property="og:url" content="https://labkoinos.github.io/">
+<meta property="og:image" content="https://labkoinos.github.io/og-koinos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Koinos Lab: Sabemos dónde se gana tu elección. Mapa de Colombia con el Valle del Cauca resaltado.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--coral:#ff5a52;--yel:#f4c02a;--slate:#3d4566;--deep:#2a3050;--accion:#d93a33;--coral-t:light-dark(#c9302a,#ff5a52);--oro-t:light-dark(#8a6400,#f4c02a);
+--bg:light-dark(#ffffff,#14172a);--ink:light-dark(#1d1f2b,#eef0f7);--soft:light-dark(#5a5f75,#b4b9cf);
+--panel:light-dark(#f3f4f8,#1d2138);--line:light-dark(#e1e3ec,#2e3352)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;touch-action:manipulation;position:relative;overflow:hidden;isolation:isolate;transition:background-color .25s,color .25s,border-color .25s,box-shadow .3s,transform .15s cubic-bezier(.16,1,.3,1)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.btn:hover::before{transform:translateX(110%)}
+.btn:active{transform:scale(.96)}
+.arr{display:inline-block;margin-left:8px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.btn:hover .arr,.btn:focus-visible .arr{transform:translateX(5px)}
+@media(prefers-reduced-motion:reduce){.btn::before{display:none}.btn,.arr{transition:background-color .2s,color .2s}.btn:active,.btn:hover .arr{transform:none}}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.b1{background:var(--accion);color:#fff}
+.b1:hover{background:#c22d27;box-shadow:0 10px 28px rgba(217,58,51,.45)}
+.b2{border-color:currentColor}
+.b2:hover{background:var(--accion);border-color:var(--accion);color:#fff}
+.saltar{position:absolute;left:12px;top:-80px;z-index:10;background:var(--yel);color:#1d1f2b;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.saltar:focus{top:12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px Montserrat,sans-serif;letter-spacing:-.01em}
+.brand svg{width:38px;height:36px;flex:none}
+.brand b{color:var(--coral)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;opacity:.85}
+.links a:hover{opacity:1;color:var(--yel)}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:480px){nav{padding-inline:12px}nav .in{gap:4px 10px}.brand{font-size:18px;gap:8px}.brand svg{width:30px;height:28px}nav .btn{padding:0 12px;font-size:14px}}
+@media(max-width:860px){html{scroll-padding-top:124px}.links{order:3;width:100%;margin-left:0;justify-content:space-between;gap:8px}.links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;touch-action:manipulation}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;color:#fff;padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden;
+background:radial-gradient(circle at 76% 52%,rgba(255,90,82,.38),transparent 38%),radial-gradient(circle at 10% 100%,rgba(244,192,42,.16),transparent 40%),linear-gradient(155deg,#232845 0%,#353d63 55%,#424b78 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 76% 52%,rgba(255,255,255,.07) 0 1.5px,transparent 1.5px 46px);-webkit-mask-image:radial-gradient(circle at 76% 52%,#000 20%,transparent 70%);mask-image:radial-gradient(circle at 76% 52%,#000 20%,transparent 70%)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,58px);font-weight:900;letter-spacing:-.025em;line-height:1.02}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 15px Montserrat,sans-serif;color:#fff;margin-bottom:20px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.kick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,90,82,.7);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(255,90,82,0)}100%{box-shadow:0 0 0 0 rgba(255,90,82,0)}}
+.hero .b1{box-shadow:0 8px 24px rgba(255,90,82,.45)}
+
+
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(255,255,255,.95);color:#1d1f2b;font:800 14px Montserrat,sans-serif;box-shadow:0 12px 30px rgba(10,12,30,.35);animation:flota 6s ease-in-out infinite;white-space:nowrap}
+.chip .ic{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--coral);color:#fff}
+.chip.k2{animation-delay:-2s}.chip.k2 .ic{background:var(--yel);color:#1d1f2b}
+.chip.k3{animation-delay:-4s}.chip.k3 .ic{background:var(--slate)}
+.k1{left:-4%;top:34%}.k2{right:-2%;top:52%}.k3{left:2%;bottom:16%}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.vota{animation:vota 3.2s ease-in-out infinite}
+@keyframes vota{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.kick::before,.chip,.vota{animation:none}}
+@media(max-width:600px){.chip{font-size:12px;padding:7px 12px 7px 7px}.chip .ic{width:28px;height:28px;padding:6px}.k1{left:0;top:30%}.k2{right:0}.k3{left:4%}}
+.quote{margin:24px 0 0;padding-left:18px;border-left:4px solid var(--coral);font-style:italic;font-size:clamp(16px,1.5vw,18px);line-height:1.45;color:#e6e9f5;max-width:34em}
+
+.quote cite{display:block;margin-top:10px;font:normal 600 15px Inter,sans-serif;color:var(--yel)}
+.quote cite i{font-style:italic}
+@media(max-width:600px){.quote{font-size:15px;margin-top:18px;padding-left:14px}.quote cite{font-size:14px;margin-top:6px}}
+.lead{margin-top:18px;font-size:clamp(17px,1.6vw,19px);color:#d5d9ea;max-width:36em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;padding-bottom:clamp(40px,6vw,80px)}
+.map{position:relative;align-self:end}
+.map svg{display:block;width:100%;height:auto;max-height:640px;overflow:visible;pointer-events:none}
+@media(max-width:860px){.map svg{overflow:hidden}}
+.map{padding-bottom:28px}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.map{max-width:460px;margin-inline:auto;width:100%}.map svg{max-height:440px}}
+
+/* quienes */
+.whohead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.slides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.slides article{grid-column:auto;border-radius:22px;padding:clamp(24px,3vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.slides h3{font-size:clamp(24px,2.6vw,36px);font-weight:900;letter-spacing:-.01em}
+.slides p{font-size:clamp(16px,1.5vw,19px);line-height:1.5;max-width:30em}
+.s1{background:var(--slate);color:#fff}.s2{background:var(--coral);color:#fff}.s3{background:var(--yel);color:#1d1f2b}
+.s4{background:var(--deep);color:#fff}
+@media(max-width:860px){.slides{grid-template-columns:1fr}.slides article,.slides article:nth-child(-n+2){grid-column:auto;min-height:0}}
+.seghead{font:800 20px Montserrat,sans-serif;margin:48px 0 16px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.seg{grid-template-columns:1fr}}
+.seg div{background:var(--panel);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.seg i{width:18px;height:18px;border-radius:5px;grid-row:span 2;margin-top:4px}
+.seg strong{font:800 18px Montserrat,sans-serif}
+.seg p{color:var(--soft);font-size:15px}
+
+/* paquetes */
+.pk{background:var(--panel)}
+.pk .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.pk .head p{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:24em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{position:relative;background:var(--bg);border-radius:22px;padding:30px 26px 26px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-top:8px solid var(--coral)}
+.c2{border-top-color:var(--yel)}
+.card.top{background:var(--deep);color:#fff;border:0;border-top:8px solid var(--coral);box-shadow:0 18px 40px rgba(20,24,50,.28);padding-top:44px}
+.flag{position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);background:var(--yel);color:#1d1f2b;font:800 13px Montserrat,sans-serif;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.ic{width:22px;height:22px;flex:none}
+.ch{display:flex;align-items:center;gap:14px}
+.badge{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--coral);color:#fff;flex:none}
+.badge .ic{width:36px;height:36px}
+.c2 .badge{background:var(--yel);color:#1d1f2b}
+.top .badge{background:var(--coral)}
+.tag{font:800 15px Montserrat,sans-serif;color:var(--coral-t)}
+.c2 .tag{color:var(--oro-t)}
+.top .tag{color:var(--yel)}
+.card h3{font-size:clamp(26px,2.6vw,32px);font-weight:900}
+.hook{font:800 clamp(19px,1.9vw,22px)/1.25 Montserrat,sans-serif;color:var(--ink)}
+.top .hook{color:var(--yel)}
+.ideal{color:var(--soft);font-size:15px}
+.top .ideal{color:#cdd2e6}
+.all{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;background:var(--panel);padding:10px 12px;border-radius:12px;margin:0}
+.top .all{background:#353c62}
+.all .ic{color:var(--coral)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:15px;line-height:1.45}
+.card li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.card li .ic{width:36px;height:36px;padding:7px;border-radius:10px;background:light-dark(#ffe9e7,#3a2a33);color:var(--coral)}
+.c2 li .ic{background:light-dark(#fdf2cf,#3a3524);color:#b8860b}
+.top li .ic{background:#353c62;color:var(--yel)}
+.card li b{font-weight:700}
+.meta{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;font-weight:600}
+.top .meta{border-color:#4a5276}
+.meta span{display:flex;align-items:center;gap:8px}
+.meta .ic{width:18px;height:18px;color:var(--coral)}
+.top .meta .ic{color:var(--yel)}
+.meta+.btn{margin-top:0}
+.plan{margin-top:20px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px 44px;padding:clamp(20px,2.6vw,30px);border-radius:22px;background:var(--bg);border:2px solid var(--yel)}
+.plan .badge{background:var(--yel);color:#1d1f2b}
+.plan .tag{color:var(--oro-t)}
+.plan h3{font-size:clamp(26px,2.6vw,32px);font-weight:900;margin:12px 0 8px}
+.plan .ideal{margin-top:12px}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:15px;line-height:1.45;align-content:start}
+.plan li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.plan li .ic{width:36px;height:36px;padding:7px;border-radius:10px;background:light-dark(#fdf2cf,#3a3524);color:var(--oro-t)}
+.plan li b{font-weight:700}
+.plan .pie{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:14px 20px;padding-top:16px;border-top:1px solid var(--line)}
+.modos{display:flex;flex-wrap:wrap;gap:8px}
+.modos span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:600}
+.modos .ic{width:18px;height:18px;color:var(--oro-t)}
+.plan.dia{border-color:var(--coral)}
+.dia .badge{background:var(--coral);color:#fff}
+.dia .tag{color:var(--coral-t)}
+.dia ul,#redes-plan ul{grid-template-columns:1fr}
+.dia li .ic{background:light-dark(#ffe9e7,#3a2a33);color:var(--coral)}
+.dia .modos .ic{color:var(--coral-t)}
+.plan.gob{border-color:light-dark(#3d4566,#8f99d6)}
+.gob .badge{background:var(--slate);color:#fff}
+.gob .tag{color:light-dark(#3d4566,#b4bce6)}
+.gob li .ic{background:light-dark(#e6e8f1,#2a2f4d);color:light-dark(#3d4566,#b4bce6)}
+.gob .modos .ic{color:light-dark(#3d4566,#b4bce6)}
+@media(max-width:860px){.plan{grid-template-columns:1fr}.plan ul{grid-template-columns:1fr}}
+.card .btn{margin-top:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c2 .tag,:root:not([data-theme=light]) .c2 li .ic{color:var(--yel)}}
+:root[data-theme=dark] .c2 .tag,:root[data-theme=dark] .c2 li .ic{color:var(--yel)}
+@media(max-width:980px){.cards{grid-template-columns:1fr;gap:34px}}
+.custom{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px 28px;padding:28px 30px;border-radius:22px;background:var(--bg);border:2px dashed var(--coral)}
+.custom .badge{background:var(--yel);color:#1d1f2b}
+.custom h3{font-size:clamp(24px,2.4vw,30px);font-weight:900;margin:4px 0 8px}
+.custom p:last-child{color:var(--soft);max-width:44em}
+@media(max-width:760px){.custom{grid-template-columns:1fr;padding:24px}}
+
+
+
+/* etica */
+.eth{background:var(--accion);color:#fff}
+.eth .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,5vw,72px);align-items:center}
+.eth p{font-size:clamp(18px,2vw,21px);line-height:1.5}
+@media(max-width:760px){.eth .in{grid-template-columns:1fr}}
+
+/* contacto */
+.ct{background:var(--deep);color:#fff}
+.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.ct p{color:#d5d9ea;margin-top:16px;max-width:30em}
+.ct .pre{font:800 17px Montserrat,sans-serif;color:var(--yel);margin:0 0 12px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:var(--accion);color:#fff;font:700 15px Montserrat,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:22px;height:22px;flex:none}
+.fab:hover{background:#c22d27}
+.chan{display:grid;gap:14px;align-content:start}
+#directo{display:grid;gap:14px}
+.dc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px;border-radius:20px;background:var(--accion);color:#fff;text-decoration:none;transition:background-color .15s,box-shadow .2s}
+.dc:hover{background:#c22d27;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.dc .ic{width:28px;height:28px}
+.dc i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.18);font-style:normal}
+.dc small{display:block;font:700 13px Montserrat,sans-serif;opacity:.85}
+.dc b{display:block;font:800 clamp(17px,2vw,21px) Montserrat,sans-serif;overflow-wrap:anywhere}
+.dc .go{font:800 22px Montserrat,sans-serif}
+.dc.wa2{background:#1e7f46}
+.ct p.sig{margin:18px 0 0;color:#d5d9ea;font-size:16px}
+.ct p.sig b{color:var(--yel)}
+.redes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.redes a{display:grid;justify-items:center;gap:8px;padding:18px 8px 14px;border-radius:18px;background:#353c62;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:background-color .15s,color .15s}
+.redes a:hover{background:var(--yel);color:#1d1f2b}
+.redes svg{width:30px;height:30px}
+.dc:focus-visible,.redes a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+
+@media(max-width:420px){.redes{grid-template-columns:repeat(2,minmax(0,1fr))}.dc{padding:16px;gap:12px}.dc i{width:44px;height:44px;border-radius:12px}.dc b{font-size:16px}}
+@media(max-width:760px){.ct .in{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#9aa1c0;font-size:14px;padding:22px max(5vw,16px);border-top:1px solid #3a4168}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* mapa electoral */
+.mp{--mp-a:#ff5a52;--mp-b:light-dark(#3d4566,#8f99d6);--mp-c:#f4c02a;--mp-d:#9aa0b8;--mp-cons:light-dark(#1d3f8a,#5b80d9);--mp-salv:light-dark(#4d4d4d,#9a9a9a);--mp-mira:light-dark(#6b6b8a,#a3a3c4)}
+.mp .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px clamp(24px,4vw,56px);align-items:start}
+.mp-head{grid-column:1/-1}
+.mp-intro{margin-top:14px;color:var(--soft);font-size:clamp(17px,1.6vw,19px);max-width:40em}
+.mp-elec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 18px;margin-top:24px}
+.mp-grp:first-child{grid-column:1/-1}
+.mp-grp p{font:800 14px Montserrat,sans-serif;color:var(--soft);margin-bottom:8px}
+.mp-grp div{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.mp-grp:first-child div{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mp-elec button,.mp-tg{min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer;touch-action:manipulation;transition:background-color .15s,border-color .15s,color .15s}
+.mp-elec button:hover,.mp-tg:hover:not(:disabled){border-color:var(--coral)}
+.mp-elec button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mp button:focus-visible,.mp select:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.mp-fig{margin:0;position:sticky;top:84px}
+.mp-fig svg{display:block;width:100%;height:auto;max-height:calc(100vh - 110px)}
+#mp-dp path{stroke:var(--bg);stroke-width:.8;stroke-linejoin:round;cursor:pointer;transition:fill .3s,fill-opacity .3s}
+#mp-dp path:hover{stroke:var(--ink);stroke-width:1.6}
+#mp-mu path{stroke:var(--bg);stroke-width:.25;stroke-linejoin:round;cursor:pointer;transition:fill .3s,fill-opacity .3s}
+#mp-mu path:hover{stroke:var(--ink);stroke-width:1}
+.mp-lab{display:block;font:800 15px Montserrat,sans-serif;margin-bottom:8px}
+#mp-sel{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;touch-action:manipulation}
+.mp-panel{margin-top:14px;padding:22px;border-radius:20px;background:var(--panel)}
+.mp-el{font:800 15px Montserrat,sans-serif;color:var(--coral-t)}
+.mp-panel h3{font-size:clamp(24px,2.4vw,30px);font-weight:900;margin:4px 0 16px}
+.mp-bars{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.mp-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:16px}
+.mp-bars b{font:800 16px Montserrat,sans-serif}
+.mp-bars i{grid-column:1/-1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.mp-bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:inherit}
+.mp-part{margin-top:16px;color:var(--soft);font-size:15px}
+.mp-part b{color:var(--ink)}
+.mp-ley{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.mp-ley li{display:flex;align-items:center;gap:10px}
+.mp-ley i{width:16px;height:16px;border-radius:4px;flex:none}
+.mp-nota{margin-top:10px;color:var(--soft);font-size:14px}
+.mp-cmb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.mp-cmb p{font-weight:600;font-size:15px;flex:1 1 220px}
+.mp-tg{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 16px 6px 10px}
+.mp-tg svg{width:18px;height:18px;border-radius:4px}
+.mp-tg[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mp-tg:disabled{opacity:.5;cursor:not-allowed}
+.mp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px;padding:20px 22px;border-radius:20px;border:2px dashed var(--coral)}
+.mp-cta p{font:800 17px/1.3 Montserrat,sans-serif;flex:1 1 240px}
+.mp-fuente{margin-top:16px;font-size:13px;color:var(--soft)}
+@media(max-width:1100px){.mp-grp:first-child div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.mp .in{grid-template-columns:1fr}.mp-fig{position:static;max-width:440px;margin-inline:auto;width:100%}.mp-fig svg{max-height:none}}
+@media(max-width:520px){.mp-elec{grid-template-columns:1fr}.mp-grp:first-child div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#mp-dp path,#mp-mu path,.mp-elec button,.mp-tg{transition:none}}
+
+/* transiciones al bajar */
+.js .rv{opacity:0;transform:translateY(36px);filter:blur(8px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 90ms)}
+.js .rv.on{opacity:1;transform:none;filter:none}
+.js .band.rs{clip-path:inset(8% 3% 0 3% round 40px);transition:clip-path 1s cubic-bezier(.16,1,.3,1)}
+.js .band.rs.on{clip-path:inset(0 0 0 0 round 0)}
+@media(prefers-reduced-motion:reduce){.js .rv{transform:none;filter:none;transition:opacity .4s;transition-delay:0s}.js .band.rs{clip-path:none}}
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav>
+  <div class="in">
+    <a class="brand" href="#inicio" aria-label="Koinos Lab, inicio">
+      <svg viewBox="0 0 64 60" aria-hidden="true"><path d="M30 6H22a22 22 0 0 0-17 36l-3.5 10 11-5A22 22 0 0 0 22 50h8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 18a12 12 0 0 1 0 20M50 10a24 24 0 0 1 0 36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="33" cy="28" r="5" fill="#f4c02a"/></svg>
+      <span>Koinos <b>Lab</b></span>
+    </a>
+    <div class="links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#paquetes">Servicios</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#etica">Confidencialidad</a>
+    </div>
+    <a class="btn b1" href="#contacto">Agenda una sesión</a>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+<header class="band hero" id="inicio">
+  <div class="in">
+    <div>
+      <p class="kick">Inteligencia electoral y geografía política</p>
+      <h1>Convertimos el mapa electoral en la estrategia para que tu campaña triunfe</h1>
+      <p class="lead">Sabemos dónde se gana tu elección, puesto por puesto. Ponemos tu tiempo, tu equipo y tu presupuesto justo ahí.</p>
+      <blockquote class="quote">«Conoce al enemigo y conócete a ti mismo, y tu victoria no correrá peligro; conoce el cielo y conoce la tierra, y tu victoria será completa».<cite>Sun Tzu, <i>El arte de la guerra</i> (cap. X, sobre el terreno)</cite></blockquote>
+      <div class="ctas">
+        <a class="btn b1" href="#paquetes">Ver servicios</a>
+        <a class="btn b2" href="#contacto">Sesión exploratoria</a>
+      </div>
+    </div>
+    <figure class="map" style="margin:0">
+      <svg id="globo" viewBox="0 -70 600 730" role="img" aria-label="Ilustración: un globo terráqueo convertido en urna electoral, con una mano que deposita un tarjetón por la ranura">
+        <defs>
+          <radialGradient id="oc" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#7e8ac2"/><stop offset=".6" stop-color="#3a4370"/><stop offset="1" stop-color="#1c2140"/></radialGradient>
+          <radialGradient id="sh" cx="34%" cy="28%" r="80%"><stop offset=".55" stop-color="#0b0e22" stop-opacity="0"/><stop offset="1" stop-color="#0b0e22" stop-opacity=".45"/></radialGradient>
+          <linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6c64"/><stop offset="1" stop-color="#f04a42"/></linearGradient>
+          <clipPath id="esf"><circle cx="300" cy="330" r="190"/></clipPath>
+          <clipPath id="sobre"><rect x="0" y="-80" width="600" height="252"/></clipPath>
+        </defs>
+        <ellipse cx="330" cy="640" rx="250" ry="16" fill="#0b0e22" opacity=".3"/>
+        <polygon points="110,500 175,456 535,456 470,500" fill="#ff8b85"/>
+        <polygon points="470,500 535,456 535,596 470,640" fill="#c63f39"/>
+        <circle cx="300" cy="330" r="190" fill="url(#oc)"/>
+        <g clip-path="url(#esf)"><g id="grat" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.2"></g><g id="tierra"></g></g>
+        <circle cx="300" cy="330" r="190" fill="url(#sh)"/>
+        <ellipse cx="228" cy="236" rx="70" ry="34" fill="#fff" opacity=".13" transform="rotate(-32 228 236)"/>
+        <polygon points="110,500 470,500 470,640 110,640" fill="url(#fr)"/>
+        <rect x="110" y="500" width="360" height="6" fill="#fff" opacity=".25"/>
+        <g transform="translate(250 538) scale(1.25)" aria-hidden="true"><path d="M30 6H22a22 22 0 0 0-17 36l-3.5 10 11-5A22 22 0 0 0 22 50h8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 18a12 12 0 0 1 0 20M50 10a24 24 0 0 1 0 36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="33" cy="28" r="5" fill="#f4c02a"/></g>
+        <!-- mano: dorso detrás del tarjetón -->
+        <g class="vota">
+        <polygon points="440,-70 1130,-420 1202,-276 512,74" fill="#2a3050"/>
+        <polygon points="428,-62 458,-74 524,64 496,76" fill="#f4c02a"/>
+        <path d="M432,-52 C388,-46 340,-26 316,0 C304,14 308,28 322,30 C352,34 372,40 400,52 C430,62 462,70 498,74 Z" fill="#e9a97f"/>
+        <path d="M352,-14 C340,-6 330,4 326,14 M384,-26 C370,-16 360,-4 356,8 M414,-36 C402,-26 394,-14 390,-2" fill="none" stroke="#c98660" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- ranura -->
+        <path d="M232,168 Q300,186 368,168 L370,176 Q300,198 230,176 Z" fill="#0d1026"/>
+        <path d="M230,176 Q300,198 370,176" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+        <!-- tarjetón -->
+        <g clip-path="url(#sobre)"><g class="vota"><g transform="rotate(-7 300 100)">
+          <rect x="244" y="10" width="114" height="176" rx="5" fill="#fff"/>
+          <rect x="244" y="10" width="114" height="24" rx="5" fill="#3d4566"/>
+          <rect x="244" y="26" width="114" height="8" fill="#3d4566"/>
+          <g id="filas"></g>
+        </g></g></g>
+        <!-- pulgar sobre el tarjetón -->
+        <g class="vota">
+        <path d="M362,14 C346,22 330,40 324,58 C320,70 332,78 340,70 C350,56 364,44 380,34 Z" fill="#e9a97f"/>
+        <path d="M334,62 C338,56 342,52 346,48" fill="none" stroke="#c98660" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="chip k1" id="ch1"></div>
+      <div class="chip k2" id="ch2"></div>
+      <div class="chip k3" id="ch3"></div>
+    </figure>
+  </div>
+</header>
+
+<section class="band who" id="nosotros">
+  <div class="in">
+    <div class="whohead">
+      <h2>¿Quiénes somos?</h2>
+    </div>
+    <div class="slides" id="slides">
+      <article class="s1"><h3>Somos Koinos Lab</h3><p>Una firma de analítica electoral, cartografía política y diseño estratégico de campañas basado en evidencia.</p></article>
+      <article class="s2"><h3>Auditamos cada puesto de votación</h3><p>Revisamos su comportamiento histórico en las elecciones que necesites y lo cruzamos con variables socioespaciales.</p></article>
+      <article class="s3"><h3>Se acabó invertir a ciegas</h3><p>Concentramos tu esfuerzo y tu presupuesto donde realmente se ganan las elecciones.</p></article>
+      <article class="s4"><h3>De Cali a donde estés</h3><p>Nacimos en Cali y el Valle del Cauca, y asesoramos campañas en otros departamentos de Colombia y en otros países.</p></article>
+    </div>
+    <p class="seghead">Así segmentamos el terreno</p>
+    <div class="seg">
+      <div><i style="background:var(--coral)"></i><strong>Voto duro</strong><p>Zonas donde el bloque gana elección tras elección.</p></div>
+      <div><i style="background:var(--yel)"></i><strong>Voto blando</strong><p>Zonas en disputa, donde se define la elección.</p></div>
+      <div><i style="background:#7d85a8"></i><strong>Voto débil</strong><p>Baja afinidad histórica con el bloque político.</p></div>
+      <div><i style="background:light-dark(#3d4566,#8f99d6)"></i><strong>Abstencionismo</strong><p>Quienes votan en elecciones nacionales y se quedan en casa en las locales.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pk" id="paquetes">
+  <div class="in">
+    <div class="head">
+      <h2>Portafolio de servicios</h2>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="plan dia" id="dia-e">
+      <div>
+        <div class="ch"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4z"/><path d="M9 11V4h6v7"/><path d="m10.5 7.5 1.3 1.3 2.4-2.6"/></svg></span><p class="tag">Solo o sumado a tu nivel</p></div>
+        <h3>Día E</h3>
+        <p class="hook">Cuidar cada voto, desde que abren las urnas hasta el escrutinio.</p>
+        <p class="ideal">Si lo sumas a un nivel, tus testigos y tu puesto de mando salen de los puestos prioritarios del mapa.</p>
+      </div>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13v-2M11 13V8M15 13V9.5M8 21h8M12 17v4"/></svg><span><b>Puesto de Mando Electoral.</b> El centro de control de tu campaña durante la jornada: reportes de cada puesto, alertas y decisiones rápidas, desde la apertura de urnas hasta el último boletín.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Estrategia de testigos electorales.</b> Cuántos testigos necesitas y en qué puestos y mesas ubicarlos, con capacitación, protocolo y formatos de reporte.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="m10 15 2 2 4-4"/></svg><span><b>Estrategia de escrutinio.</b> Después del cierre, comparamos los formularios E-14 con el preconteo, detectamos inconsistencias y preparamos tus reclamaciones ante las comisiones escrutadoras.</span></li>
+      </ul>
+      <div class="pie">
+        <a class="btn b1" href="#contacto">Preparar mi Día E</a>
+      </div>
+    </div>
+    <div class="plan" id="redes-plan">
+      <div>
+        <div class="ch"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 13.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z"/></svg></span><p class="tag">Solo o sumado a tu nivel</p></div>
+        <h3>Manejo de redes y desarrollo visual</h3>
+        <p class="hook">Lo que dice el mapa, convertido en contenido.</p>
+        <p class="ideal">Con nuestro equipo asociado de comunicaciones y audiovisual. Si lo sumas a un nivel, tu pauta llega directo a tus puestos prioritarios.</p>
+      </div>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 13.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z"/></svg><span><b>Manejo integral de redes.</b> Parrilla de contenidos, copywriting estratégico y gestión diaria de tus cuentas.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span><b>Producción audiovisual y diseño.</b> Guiones, grabación y edición de Reels y TikToks, identidad visual y piezas para calle y WhatsApp.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span><b>Pauta y mensaje segmentados.</b> Campañas digitales dirigidas a las zonas que te importan y, si sumas un nivel, a tus puestos prioritarios.</span></li>
+      </ul>
+      <div class="pie">
+        <a class="btn b1" href="#contacto">Sumar a mi campaña</a>
+      </div>
+    </div>
+    <div class="plan gob" id="gobierno">
+      <div>
+        <div class="ch"><span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9.5 21v-6M14.5 21v-6M3 10l9-6 9 6z"/></svg></span><p class="tag">Para quien ya gobierna</p></div>
+        <h3>Comunicación de Gobierno</h3>
+        <p class="hook">Gobernar bien no basta: la gente tiene que verlo.</p>
+        <p class="ideal">Para mandatarios y corporados electos. Si hicimos tu campaña, ya sabemos dónde están tus votantes y dónde te toca ganar confianza.</p>
+      </div>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span><b>El mapa de tu respaldo.</b> Cruzamos tus resultados electorales con tu gestión para ver qué zonas te apoyan, cuáles se están enfriando y dónde hace falta presencia.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></svg><span><b>Un mensaje para cada barrio.</b> No se le habla igual a la zona que ya recibió la obra que a la que todavía la está esperando.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Obras que se cuentan en su sitio.</b> Cada entrega llega a la gente que la vive, con piezas para redes, medios locales y WhatsApp.</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span><b>Listos para la crisis.</b> Cuando llega el golpe, ya sabes qué decir, quién lo dice y en qué territorio responder primero.</span></li>
+      </ul>
+      <div class="pie">
+        <a class="btn b1" href="#contacto">Hablemos de mi gobierno</a>
+      </div>
+    </div>
+    <div class="custom">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+      <div><p class="tag">A la medida</p><h3>Personaliza tu servicio</h3><p>¿Tu campaña necesita algo distinto? Escríbenos y armamos contigo un servicio a la medida de tu territorio, tu cargo y tu presupuesto.</p></div>
+      <a class="btn b1" href="#contacto">Armar mi servicio</a>
+    </div>
+  </div>
+</section>
+
+<section class="band mp" id="mapa" aria-labelledby="mp-t">
+  <div class="in">
+    <div class="mp-head">
+      <h2 id="mp-t">Así ha votado Colombia</h2>
+      <p class="mp-intro">Presidenciales de 2018, 2022 y 2026 y el plebiscito por la paz de 2016, departamento por departamento. Y el partido que ganó la Cámara de Representantes en cada municipio en 2018, 2022 y 2026. Escoge una elección y toca el mapa.</p>
+      <div class="mp-elec" id="mp-elec" role="group" aria-label="Elección que muestra el mapa"></div>
+    </div>
+    <figure class="mp-fig">
+      <svg viewBox="0 0 600 808" role="img" aria-label="Mapa de Colombia coloreado según quién ganó en la elección escogida. El detalle de cada lugar está en el selector de al lado.">
+        <defs><pattern id="mp-rayas" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7" fill="#fff" fill-opacity=".9"/></pattern></defs>
+        <rect x="30" y="38" width="62" height="66" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="61" y="122" text-anchor="middle" font-size="12" fill="var(--soft)" font-family="Inter,sans-serif">San Andrés</text>
+        <g id="mp-dp"></g>
+        <g id="mp-mu" style="display:none"></g>
+        <g id="mp-bd" fill="none" stroke="var(--bg)" stroke-width="1.1" stroke-linejoin="round" pointer-events="none" style="display:none"></g>
+        <g id="mp-cb" fill="url(#mp-rayas)" stroke="var(--ink)" stroke-width="1.2" pointer-events="none"></g>
+        <path id="mp-hl" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" pointer-events="none"/>
+      </svg>
+    </figure>
+    <div class="mp-lado">
+      <label class="mp-lab" id="mp-lab" for="mp-sel">Departamento</label>
+      <select id="mp-sel"></select>
+      <div class="mp-panel" id="mp-panel" aria-live="polite"></div>
+      <ul class="mp-ley" id="mp-ley"></ul>
+      <p class="mp-nota" id="mp-nota">Más intenso el color, mayor el porcentaje del ganador.</p>
+      <div class="mp-cmb">
+        <button type="button" class="mp-tg" id="mp-tg" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="var(--slate)"/><path d="M-2 10 6-2M2 14 14-2M6 18 18 2M10 18 18 6" stroke="#fff" stroke-width="2"/></svg>Marcar cambios</button>
+        <p id="mp-cambio"></p>
+      </div>
+      <p class="mp-nota" id="mp-def"></p>
+      <div class="mp-cta">
+        <p>¿Quieres este nivel de detalle para tu territorio, puesto por puesto?</p>
+        <a class="btn b1" href="#contacto">Quiero mi mapa</a>
+      </div>
+      <p class="mp-fuente" id="mp-fuente"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band eth" id="etica">
+  <div class="in">
+    <h2>Confidencialidad y ética profesional</h2>
+    <p>Operamos bajo estrictos protocolos de reserva de información y murallas de datos entre clientes. Ningún insumo, base territorial o estrategia desarrollada para una campaña se comparte ni se cruza con otros actores electorales.</p>
+  </div>
+</section>
+
+<section class="band ct" id="contacto">
+  <div class="in">
+    <div>
+      <p class="pre">¿Vas a jugar a ganar?</p>
+      <h2>Las encuestas dicen quién va adelante. El mapa dice dónde se gana.</h2>
+      <p>Agenda una sesión exploratoria. Cuéntanos dónde compites o gobiernas y qué necesitas. Te proponemos el servicio que encaja, con su cotización.</p>
+    </div>
+    <div class="chan">
+      <div id="directo"></div>
+      <p class="sig">Síguenos y mira nuestros análisis <b>@koinoslab</b></p>
+      <div class="redes" id="redes"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Koinos Lab · Inteligencia electoral y geografía política</span>
+    <span>@koinoslab</span>
+  </div>
+</footer>
+
+<script>
+{
+const WHATSAPP = ""; // número con indicativo, solo dígitos, p. ej. 57300...
+const CORREO = "labkoinos@gmail.com";
+
+// globo ortográfico centrado en las Américas
+const CX = 300, CY = 330, R = 190, F0 = 14 * Math.PI / 180;
+let L0 = -62 * Math.PI / 180;
+const proy = ([lo, la]) => {
+  const l = lo * Math.PI / 180 - L0, f = la * Math.PI / 180;
+  let x = Math.cos(f) * Math.sin(l);
+  let y = Math.cos(F0) * Math.sin(f) - Math.sin(F0) * Math.cos(f) * Math.cos(l);
+  const z = Math.sin(F0) * Math.sin(f) + Math.cos(F0) * Math.cos(f) * Math.cos(l);
+  if (z < 0) { const n = Math.hypot(x, y) || 1; x /= n; y /= n; }
+  return [CX + R * x, CY - R * y];
+};
+const trazo = pts => 'M' + pts.map(p => proy(p).map(v => v.toFixed(1)).join(' ')).join('L');
+const tierras = [
+  [[-77,8.5],[-75.5,10.5],[-72,12],[-68,10.5],[-62,10.7],[-60,8.5],[-57,6],[-52,5],[-50,1],[-48,-1],[-44,-2.5],[-39,-3],[-35,-5.5],[-35,-9],[-38.5,-13],[-39,-18],[-41,-22],[-44.5,-23.5],[-48.5,-27],[-50,-31],[-53,-34],[-57,-35],[-57,-38],[-62,-39],[-65,-42],[-65,-45],[-68,-50],[-69,-52],[-68.5,-54.5],[-72,-53.5],[-74.5,-50],[-75,-46],[-73.5,-42],[-73.5,-37],[-71.5,-32],[-71.5,-25],[-70.3,-18.5],[-75,-15.5],[-77,-12],[-79,-8],[-81,-5],[-80,-1],[-80,1],[-79,2],[-77.5,4],[-77.5,7]],
+  [[-77,8.5],[-79.5,9.5],[-82,9],[-83.5,11],[-83.5,15],[-86,15.8],[-88.3,16],[-87.5,18.5],[-87,21.5],[-90.5,21],[-91,18.8],[-94.5,18.2],[-96,19],[-97.5,21.5],[-97.5,24],[-97,27.8],[-94,29.6],[-90,29],[-89.5,30],[-86,30.3],[-83,29.5],[-82.5,27.5],[-81,25],[-80,25.5],[-80.5,28],[-81,31.5],[-78,33.8],[-76,35],[-75.5,38],[-74,40.5],[-70,41.7],[-70,43.5],[-66,45],[-64,48],[-59,48],[-55.5,51.5],[-57,52],[-61,56],[-64.5,60.3],[-69,58.5],[-72,61.5],[-77,62.5],[-78,60],[-77,56],[-79,52],[-82,55],[-88,56.5],[-93,58.5],[-94,60],[-86,62],[-81,64],[-82,68],[-90,69],[-94,71],[-100,68],[-115,68],[-128,70],[-141,69.6],[-156,71.3],[-166,68.5],[-163,67],[-166,65.5],[-165,62.5],[-162,60],[-160,58.5],[-165,54.5],[-158,57],[-152,59],[-146,60.5],[-140,59.5],[-135,57],[-131,54],[-127,51],[-123,49],[-124,46],[-124,40],[-122.5,37.5],[-120.5,34.5],[-117,32.5],[-113,28],[-110,23],[-105.5,20],[-97,16],[-94.5,16],[-91,14],[-87.5,13],[-85.5,11],[-83,8.5],[-80,7.5]],
+  [[-45,60],[-42,62],[-40,65],[-22,70],[-20,75],[-18,80],[-30,83],[-50,82],[-60,79],[-72,77.5],[-66,76],[-58,75.5],[-55,71],[-53,68],[-51,64],[-48,61]],
+  [[-85,21.8],[-82,23.1],[-77,22],[-74.2,20.2],[-77.5,19.9],[-80,21.7],[-84.5,21.5]],
+  [[-74.4,19.8],[-72,20],[-68.4,18.6],[-71,17.6],[-74,18.3]],
+  [[-17,21],[-17,14.7],[-16.5,12],[-13.5,9.5],[-11,7],[-7.5,4.4],[-2,4.8],[3,6.3],[6,4.3],[9.5,3.9],[9.5,-1],[12,-5],[13.5,-11],[12,-17],[15,-27],[18.5,-34],[25,-34],[30.5,-31],[32.8,-26],[35.5,-24],[35,-20],[40.5,-15],[40,-10],[39.3,-5],[41.5,-1.5],[47,4],[51,11.8],[44,11],[39.5,15.5],[37,19],[35,24],[32.5,30],[29,31],[25,31.8],[20,30.5],[15.5,31.5],[11,33],[10,37],[3,36.8],[-2,35],[-6,35.8],[-9.5,32],[-9.8,29.5],[-13,27.5]],
+  [[-9.5,37],[-9,43],[-1.5,43.4],[-1.2,46.2],[-4.5,48],[-1.5,48.7],[2,51],[4.5,52.5],[8.5,54],[14,54],[19,54.5],[21,57],[24,59.5],[30,60],[32,46],[28,41],[24,38],[22,36.8],[20,40],[13.5,45.5],[12.3,44.5],[16,41],[18.5,40],[16,38],[12,41.8],[10,44],[6,43],[3,43.3],[3.3,41.9],[0,39.5],[-0.5,38],[-2,36.7],[-5.5,36],[-7.5,37.2]],
+  [[5,58.5],[7,58],[10.5,59],[11.5,58],[12.5,56],[14.3,55.6],[16,56.5],[18.5,59.5],[17.5,61],[21.5,63.5],[25,65.5],[29,70],[25,71.1],[18,69.5],[13,66.5],[10,63.5],[5,62]],
+  [[-5.7,50],[1.5,51],[1.7,52.7],[0,53.5],[-1.5,55],[-2,57.5],[-4,58.6],[-5,58.6],[-6,56.5],[-5,55],[-3,54.5],[-4.5,53.3],[-4.5,51.7]],
+  [[-6,52.2],[-6,54],[-7.5,55.2],[-10,54],[-10,52],[-8,51.5]],
+  [[-24,65.5],[-22,66.4],[-15,66.3],[-13.5,65],[-18,63.4],[-22,63.8]]
+];
+const colombia = [[-77.5,7],[-77,8.5],[-75.5,10.5],[-72,12.4],[-71.3,11.8],[-72.5,11],[-72.5,8],[-67.5,6.2],[-67.5,2],[-70,1],[-69.5,-1],[-70,-4.2],[-73,-2.5],[-75,-0.1],[-77.5,0.8],[-79,1.8],[-77.5,4]];
+const gTierra = document.getElementById('tierra'), gGrat = document.getElementById('grat');
+gTierra.innerHTML = tierras.map(() => '<path fill="#ffd96a" stroke="#e8b93a" stroke-width="1" stroke-linejoin="round"/>').join('') +
+  '<path fill="#ff5a52" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>';
+const lineas = [];
+for (let lo = -180; lo < 180; lo += 30) { const p = []; for (let la = -90; la <= 90; la += 5) p.push([lo, la]); lineas.push(p); }
+for (let la = -60; la <= 60; la += 30) { const p = []; for (let lo = -180; lo <= 180; lo += 5) p.push([lo, la]); lineas.push(p); }
+gGrat.innerHTML = lineas.map(() => '<path/>').join('');
+const capas = [...tierras, colombia];
+const pintar = () => {
+  [...gTierra.children].forEach((el, i) => el.setAttribute('d', trazo(capas[i]) + 'Z'));
+  [...gGrat.children].forEach((el, i) => el.setAttribute('d', trazo(lineas[i])));
+};
+pintar();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let visible = true, t0 = performance.now(), ult = 0;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(document.getElementById('globo'));
+  const giro = t => {
+    if (visible && t - ult > 33) { ult = t; L0 = (-62 + 16 * Math.sin((t - t0) / 4200)) * Math.PI / 180; pintar(); }
+    requestAnimationFrame(giro);
+  };
+  requestAnimationFrame(giro);
+}
+document.getElementById('filas').innerHTML = [0,1,2,3,4].map(i => {
+  const y = 48 + i * 26;
+  const x = i === 1 ? `<path d="M259 ${y+3}l12 12M271 ${y+3}l-12 12" stroke="#ff5a52" stroke-width="3.5" stroke-linecap="round"/>` : '';
+  return `<rect x="256" y="${y}" width="18" height="18" rx="3" fill="none" stroke="#3d4566" stroke-width="2"/>${x}<rect x="282" y="${y+4}" width="${58 - (i % 2) * 14}" height="5" rx="2.5" fill="#c9cde0"/><rect x="282" y="${y+12}" width="34" height="4" rx="2" fill="#e2e5ef"/>`;
+}).join('');
+
+const IC = {
+  lupa:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6M7.5 11.5l2-2 2 2 2-2.5"/>',
+  diana:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="m12 12 7-7M16 5h3v3"/>',
+  radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 6.4-6.4"/><circle cx="16" cy="15" r="1.3" fill="currentColor"/><circle cx="8" cy="8.5" r="1" fill="currentColor"/>',
+  mapa:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  luna:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  informe:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 17v-3M13 17v-5M16 17v-2"/>',
+  capas:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  barras:'<path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/>',
+  ruta:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+  bandera:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  equipo:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/>',
+  tablero:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13v-2M11 13V8M15 13V9.5M8 21h8M12 17v4"/>',
+  urna:'<path d="M4 11h16v9H4z"/><path d="M9 11V4h6v7"/><path d="m10.5 7.5 1.3 1.3 2.4-2.6"/>',
+  mega:'<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18.5 9a4 4 0 0 1 0 6"/>',
+  calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+  reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  candado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  ciclo:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+  orbita:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><path d="M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3C9.5 5.5 8.5 8.5 8.5 12s1 6.5 3.5 9"/>',
+  celular:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 13.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z"/>',
+  camara:'<rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
+  mira:'<circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+  brigada:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><path d="M3.5 15.5a4.5 4.5 0 0 1 9 0M11.5 15.5a4.5 4.5 0 0 1 9 0M4 20h16"/>'
+};
+const ico = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const paquetes = [
+  {nivel:'Nivel 1 · Leer', icono:'lupa', nombre:'Radiografía Territorial', hook:'Antes de lanzarte, mira el mapa.', cta:'Leer mi territorio',
+   ideal:'Para candidatos, partidos y liderazgos que quieren saber cómo está el terreno antes de dar el paso.',
+   inc:[['mapa','<b>Tu territorio, puesto por puesto.</b> Cómo ha votado cada zona en las elecciones que elijas.'],
+        ['pin','<b>Dónde está tu voto.</b> Tu voto duro, blando y débil, pintado en un mapa.'],
+        ['informe','<b>Un informe claro</b>, listo para presentar en tu comité.']],
+   meta:[['candado','Abierto: trabajamos con datos públicos']]},
+  {nivel:'Nivel 2 · Priorizar', icono:'diana', nombre:'Diagnóstico Estratégico', hook:'Tu tiempo y tu plata, solo donde suman votos.', cta:'Priorizar mis puestos',
+   ideal:'Para candidatos a JAL, Concejo, Asamblea o Alcaldía que necesitan saber en qué puestos jugársela.',
+   todo:'Todo lo de la Radiografía, más:',
+   inc:[['barras','<b>El ranking de tus puestos</b> con nuestro Índice de Potencia Electoral: afinidad, estabilidad y votos reales en juego.'],
+        ['ruta','<b>Tus rutas de campaña.</b> Dónde pelear voto a voto y dónde cuidar lo que ya es tuyo.'],
+        ['bandera','<b>3 planes de acción</b> según cada zona: movilizar, convencer o defender.'],
+        ['equipo','<b>Una sesión con tu equipo</b> para entregarte la hoja de ruta en persona.']],
+   meta:[['candado','Exclusivo: una lista o partido por territorio']]},
+  {nivel:'Nivel 3 · Ganar', icono:'radar', nombre:'Sala de Guerra', top:true, flag:'El más completo', hook:'Cada puesto con meta. Cada meta con responsable.', cta:'Montar mi Sala de Guerra',
+   ideal:'Para campañas políticas que van a ganar y quieren ventaja hasta el último voto.',
+   todo:'Todo lo del Diagnóstico, más:',
+   inc:[['tablero','<b>Tu propio tablero interactivo.</b> Filtra por comuna, puesto y meta de votos, cuando quieras.'],
+        ['urna','<b>Fichas para el Día E.</b> Metas, testigos y tareas concretas para cada puesto.'],
+        ['mega','<b>Un mensaje que habla el idioma de cada zona</b>, porque no se le habla igual a todo el territorio.'],
+        ['calendario','<b>Estrategia cada 15 días</b> en tu comité y monitoreo hasta el cierre de urnas.']],
+   meta:[['ciclo','Mensual o por fase de campaña'],['candado','Exclusivo total: una sola campaña por carrera']]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cards').innerHTML = paquetes.map((p, n) => `
+  <article class="card c${n+1}${p.top?' top':''}">
+    ${p.flag?`<p class="flag">${p.flag}</p>`:''}
+    <div class="ch"><span class="badge">${ico(p.icono)}</span><p class="tag">${p.nivel}</p></div>
+    <h3>${p.nombre}</h3>
+    <p class="hook">${p.hook}</p>
+    <p class="ideal">${p.ideal}</p>
+    ${p.todo?`<p class="all">${ico('capas')}${p.todo}</p>`:''}
+    <ul>${p.inc.map(([i,t])=>`<li>${ico(i)}<span>${t}</span></li>`).join('')}</ul>
+    ${p.meta?`<p class="meta">${p.meta.map(([i,t])=>`<span>${ico(i)}${t}</span>`).join('')}</p>`:''}
+    <a class="btn ${p.top?'b1':'b2'}" href="#contacto">${p.cta}</a>
+  </article>`).join('');
+
+IC.check = '<path d="m5 12.5 4.5 4.5L19 7.5"/>';
+IC.correo = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>';
+
+const RS = {
+  Instagram:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>',
+  TikTok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.6 2.6 2.4 4.2 5 4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  X:'<path d="M4 4h4.5L20 20h-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 4 13 11.2M4.5 20l6.5-7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  YouTube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>'
+};
+const redes = [
+  ['Instagram','https://www.instagram.com/koinoslab'],
+  ['TikTok','https://www.tiktok.com/@koinoslab'],
+  ['X','https://x.com/koinoslab'],
+  ['YouTube','https://www.youtube.com/@koinoslab']
+];
+let ch = '';
+if (WHATSAPP) ch += `<a class="dc wa2" href="https://wa.me/${encodeURIComponent(WHATSAPP)}?text=${encodeURIComponent('Hola Koinos Lab, quiero agendar una sesión exploratoria.')}" target="_blank" rel="noopener"><i>${ico('equipo')}</i><span><small>Escríbenos por WhatsApp</small><b>+${esc(WHATSAPP)}</b></span><span class="go">→</span></a>`;
+if (CORREO) ch += `<a class="dc" href="mailto:${esc(CORREO)}?subject=${encodeURIComponent('Sesión exploratoria')}"><i>${ico('correo')}</i><span><small>Escríbenos al correo</small><b>${esc(CORREO)}</b></span><span class="go">→</span></a>`;
+document.getElementById('directo').innerHTML = ch;
+[['ch1','pin','Puesto por puesto'],['ch2','diana','Metas por zona'],['ch3','urna','Listos para el Día E']].forEach(([id,i,t]) => { document.getElementById(id).innerHTML = ico(i) + t; });
+document.getElementById('redes').innerHTML =redes.map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n} de Koinos Lab"><svg viewBox="0 0 24 24" aria-hidden="true">${RS[n]}</svg>${n}</a>`).join('');
+if (WHATSAPP) {
+  const fab = document.createElement('a');
+  fab.className = 'fab';
+  fab.href = `https://wa.me/${encodeURIComponent(WHATSAPP)}?text=${encodeURIComponent('Hola Koinos Lab, quiero agendar una sesión exploratoria.')}`;
+  fab.target = '_blank'; fab.rel = 'noopener';
+  fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Escríbenos';
+  document.body.appendChild(fab);
+}
+
+// botones: flecha que se mueve en las acciones principales
+document.querySelectorAll('.b1').forEach(b => { if (!b.querySelector('.arr')) b.insertAdjacentHTML('beforeend', '<span class="arr" aria-hidden="true">→</span>'); });
+
+// transiciones al bajar: cada sección se abre y su contenido entra en cascada
+if ('IntersectionObserver' in window) {
+  const rvs = [...document.querySelectorAll('.band:not(.hero) .in > :not(.slides):not(.seg):not(.cards), .slides > *, .seg > *, .cards > *')];
+  const secs = [...document.querySelectorAll('.band:not(.hero)')];
+  rvs.forEach(el => { el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4); el.classList.add('rv'); });
+  secs.forEach(s => s.classList.add('rs'));
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -10% 0px', threshold: 0.05});
+  [...rvs, ...secs].forEach(el => io.observe(el));
+}
+
+}
+</script>
+<script src="mapa.js"></script>
+</body>
+</html>
